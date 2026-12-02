@@ -778,6 +778,13 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}body{overflow-x:clip}#hero.w
 @media(prefers-reduced-motion:reduce){.film-in-view .film-info{animation:none}#work .film-image{transition:none}}
 
 </style>
+<style id="privacy-v14-css">
+/* V14 — independent, opt-in analytics and privacy controls */
+.privacy-banner[hidden],.privacy-dialog[hidden]{display:none!important}
+.privacy-banner{position:fixed;z-index:2147483000;bottom:max(18px,env(safe-area-inset-bottom));right:18px;width:min(420px,calc(100vw - 36px));box-sizing:border-box;padding:23px;border:1px solid #fff;background:rgba(247,247,245,.96);color:#211e1b;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 16px 60px #42352525;border-radius:25px;font-family:inherit;line-height:1.5;text-align:left}
+.privacy-banner h2,.privacy-dialog h2{font-size:22px;font-weight:550;letter-spacing:-.04em;line-height:1.2;margin:0 0 10px;color:#211e1b}.privacy-banner p,.privacy-dialog p{font-size:13px;line-height:1.6;margin:0 0 12px;color:#5d5145}.privacy-banner .privacy-en{font-size:12px;color:#76695c}.privacy-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 10px}.privacy-action{background:#e9dfd1;color:#201a14;border:1px solid #d6c6b2;border-radius:999px;font:inherit;font-size:13px;font-weight:550;padding:10px 8px;min-height:44px;cursor:pointer;text-align:center;line-height:1.25}.privacy-action small{display:block;font-size:10px;font-weight:400;margin-top:3px}.privacy-action:hover{background:#dfccb4}.privacy-link{background:none;color:inherit;border:0;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:12px;cursor:pointer;padding:6px 0}.privacy-link:focus-visible,.privacy-action:focus-visible{outline:2px solid #806547;outline-offset:4px}.privacy-footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.privacy-dialog{position:fixed;inset:0;margin:auto;max-width:min(600px,calc(100vw - 32px));width:100%;max-height:85dvh;overflow:auto;box-sizing:border-box;padding:28px;border:1px solid #ded2c2;border-radius:25px;background:#F7F7F5;color:#211e1b;z-index:2147483001;text-align:left;font-family:inherit}.privacy-dialog::backdrop{background:#251d1766;backdrop-filter:blur(5px)}.privacy-dialog h3{font-size:15px;margin:16px 0 6px;font-weight:600}.privacy-dialog a{color:#665039;text-decoration:underline}.privacy-dialog .privacy-close{display:block;margin-left:auto}.privacy-status{font-size:12px;color:#665039}.privacy-banner .privacy-kicker{color:#806547;font-size:10px;letter-spacing:.15em;margin-bottom:8px}.privacy-dialog [lang=en]{color:#76695c}
+@media(max-width:520px){.privacy-banner{bottom:max(10px,env(safe-area-inset-bottom));right:10px;width:calc(100vw - 20px);padding:17px}.privacy-banner h2{font-size:19px}.privacy-dialog{padding:20px}}@media(prefers-reduced-motion:reduce){.privacy-banner,.privacy-dialog{transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -1088,7 +1095,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}body{overflow-x:clip}#hero.w
     </div>
     <details class="email-disclosure" id="emailDisclosure">
       <summary><span>Enviar un correo <small>Send an email</small></span><span class="email-plus" aria-hidden="true">+</span></summary>
-      <form id="contactForm" class="contact-form" action="https://formspree.io/f/xbdqjbje" method="POST">
+      <form id="contactForm" data-clarity-mask="true" class="contact-form" action="https://formspree.io/f/xbdqjbje" method="POST">
         <input type="hidden" name="_subject" value="Nuevo contacto desde OUTWVE">
         <div class="contact-field"><label for="contact-name">Nombre / Name</label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required placeholder="Tu nombre"></div>
         <div class="contact-field"><label for="contact-email">Correo / Email</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="tu@correo.com"></div>
@@ -1101,7 +1108,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}body{overflow-x:clip}#hero.w
     <div class="closing-identity"><img id="closingSymbol" src="assets/OUTWAVE%20LOGO.png" alt="Símbolo OUTWVE" width="92" height="92" loading="lazy"><div>OUTWVE</div><small>OUT OF WAVE</small></div>
   </div>
 </section>
-<footer><div class="footer-copy">© 2026 OUTWVE · Anderson Hernández</div><div class="footer-location">Medellín, Colombia</div><a href="#hero">Volver al inicio ↑</a></footer>
+<footer><div class="footer-copy">© 2026 OUTWVE · Anderson Hernández</div><div class="footer-location">Medellín, Colombia</div><a href="#hero">Volver al inicio ↑</a><div class="privacy-footer"><button type="button" id="privacyPreferences" class="privacy-link">Preferencias de cookies / Cookie settings</button><button type="button" data-privacy-policy class="privacy-link">Privacidad / Privacy</button></div></footer>
 
 <script>
 /* ================================================================
@@ -1387,7 +1394,7 @@ window.addEventListener('scroll',schedule,{passive:true});track.addEventListener
  let busy=false;function feedback(text,state){status.textContent=text;status.dataset.state=state;}
  form.addEventListener('submit',async e=>{e.preventDefault();if(busy||!form.reportValidity())return;const data=new FormData(form);if(!String(data.get('name')).trim()||!String(data.get('message')).trim()){feedback('Completa tu nombre y mensaje.','error');return;}
  busy=true;btn.disabled=true;form.setAttribute('aria-busy','true');feedback('Enviando tu mensaje… / Sending…','pending');const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);
- try{const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal});const result=await response.json().catch(()=>null);if(response.ok&&result?.ok!==false&&result&&!result.errors){form.reset();feedback('Mensaje recibido por el servicio de contacto. Gracias por escribir. / Message submitted.','success');}else{const detail=Array.isArray(result?.errors)?result.errors.map(x=>x.message).filter(Boolean).join(' '):'';feedback('No se pudo enviar el mensaje. '+(detail||'Inténtalo de nuevo o escríbeme por WhatsApp.') ,'error');}}
+ try{const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal});const result=await response.json().catch(()=>null);if(response.ok&&result?.ok!==false&&result&&!result.errors){form.reset();feedback('Mensaje recibido por el servicio de contacto. Gracias por escribir. / Message submitted.','success');window.outwveAnalyticsEvent?.('contact_submit_success',{contact_channel:'form'});}else{const detail=Array.isArray(result?.errors)?result.errors.map(x=>x.message).filter(Boolean).join(' '):'';feedback('No se pudo enviar el mensaje. '+(detail||'Inténtalo de nuevo o escríbeme por WhatsApp.') ,'error');}}
  catch(err){feedback(err.name==='AbortError'?'El servicio tardó demasiado. No se pudo confirmar el envío; puedes contactarme por WhatsApp.':'No se pudo confirmar el envío. Revisa tu conexión o contacta por WhatsApp.','error');}
  finally{clearTimeout(timeout);busy=false;btn.disabled=false;form.removeAttribute('aria-busy');}
  });
@@ -1395,5 +1402,69 @@ window.addEventListener('scroll',schedule,{passive:true});track.addEventListener
 })();
 </script>
 <script>(()=>{document.querySelectorAll('.film-image').forEach(img=>{const fail=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth)fail();});})();</script>
+
+<aside id="privacyBanner" class="privacy-banner" aria-labelledby="privacyTitle" hidden data-clarity-mask="true">
+<p class="privacy-kicker">OUTWVE / PRIVACIDAD</p><h2 id="privacyTitle">Tu privacidad importa.</h2>
+<p>Si aceptas, Google Analytics y Microsoft Clarity nos ayudarán a entender las visitas y mejorar la navegación, mediante cookies, mapas de calor y reconstrucciones de sesiones. Puedes rechazarlo sin perder acceso al portafolio.</p>
+<p class="privacy-en" lang="en">Optional analytics and session insights help improve this site. Declining does not limit access.</p>
+<div class="privacy-actions"><button type="button" class="privacy-action" data-privacy-choice="granted">Aceptar estadísticas<small lang="en">Accept analytics</small></button><button type="button" class="privacy-action" data-privacy-choice="denied">Solo necesarias<small lang="en">Reject analytics</small></button></div>
+<button type="button" class="privacy-link" data-privacy-policy>Política de privacidad / Privacy policy</button>
+</aside>
+<dialog id="privacyPolicy" class="privacy-dialog" aria-labelledby="privacyPolicyTitle" data-clarity-mask="true">
+<button type="button" class="privacy-link privacy-close" id="privacyClose">Cerrar / Close ×</button>
+<h2 id="privacyPolicyTitle">Privacidad y tratamiento de datos</h2><p>OUTWVE · Anderson Hernández · Medellín, Colombia. Esta información describe el tratamiento de datos del portafolio.</p>
+<h3>Estadísticas opcionales</h3><p>Con tu autorización, Google Analytics 4 registra visitas, dispositivo, procedencia aproximada, navegación y clics. Microsoft Clarity registra interacciones, mapas de calor y reconstrucciones de sesiones. Pueden usar identificadores y cookies. No utilizamos estos servicios para conocer tu nombre ni para publicidad personalizada. Los proveedores pueden procesar datos fuera de Colombia según sus propias políticas.</p>
+<h3>Preferencias de privacidad</h3><p>Guardamos tu decisión en el almacenamiento local del navegador durante un máximo de 180 días. Puedes cambiarla en cualquier momento desde el pie de página. Si retiras el permiso, desactivamos las etiquetas y recargamos la página. Retirar el permiso no elimina automáticamente datos ya recibidos por los proveedores.</p>
+<h3>Contacto y enlaces externos</h3><p>Si envías el formulario, tu nombre, correo y mensaje se transmiten a Formspree para responder a tu solicitud. No incluimos estos campos en nuestros eventos analíticos. WhatsApp, Instagram, YouTube y otros recursos externos se rigen por sus propias políticas y pueden realizar sus propias solicitudes de red, incluso sin aceptar nuestras estadísticas.</p>
+<h3>Solicitudes sobre tus datos</h3><p>Para consultar, corregir, actualizar o solicitar la supresión de tus datos, o plantear una pregunta sobre su tratamiento, utiliza el <a href="#contact" data-open-email id="privacyContact">formulario de contacto de OUTWVE</a>. Puedes consultar las políticas de <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a>, <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft</a> y <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree</a>.</p>
+<p lang="en">Optional analytics use Google Analytics and Microsoft Clarity only after you accept. You can withdraw consent at any time. Contact form data is sent to Formspree to respond to your inquiry. External services have their own privacy policies. Contact OUTWVE to exercise your data rights.</p>
+<p id="privacyState" class="privacy-status" aria-live="polite"></p>
+<div class="privacy-actions"><button type="button" class="privacy-action" data-privacy-choice="granted">Aceptar estadísticas<small lang="en">Accept analytics</small></button><button type="button" class="privacy-action" data-privacy-choice="denied">Solo necesarias<small lang="en">Reject analytics</small></button></div>
+</dialog>
+
+<script id="outwve-analytics-v14">
+(()=>{'use strict';
+ const GA='G-BYXBV47KW7', CL='zmy0mjaj2r', KEY='outwve.privacy.v1', TTL=180*86400000;
+ const banner=document.getElementById('privacyBanner'), policy=document.getElementById('privacyPolicy'), state=document.getElementById('privacyState');
+ let choice=null,started=false,interval=0; const seen=new Set();
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&['granted','denied'].includes(saved.choice)&&Date.now()-saved.at<TTL&&saved.at<=Date.now())choice=saved.choice;}catch(_){}
+ const denied={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'};
+ window['ga-disable-'+GA]=true;
+ function load(src,id){const script=document.createElement('script');script.async=true;script.src=src;script.id=id;document.head.appendChild(script);}
+ function track(name,params={}){if(choice!=='granted'||!started)return;window.gtag('event',name,params);if(typeof window.clarity==='function')window.clarity('event',name+(params.project_id?'_'+params.project_id:''));}
+ window.outwveAnalyticsEvent=track;
+ function cleanURL(value){try{const u=new URL(value);return u.origin+u.pathname;}catch(_){return '';}}
+ function start(){if(started||choice!=='granted')return;started=true;window['ga-disable-'+GA]=false;
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};
+  gtag('consent','default',denied);gtag('consent','update',{...denied,analytics_storage:'granted'});gtag('js',new Date());
+  gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:cleanURL(location.href),page_referrer:cleanURL(document.referrer)});
+  load('https://www.googletagmanager.com/gtag/js?id='+GA,'outwve-ga-tag');
+  window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
+  window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
+  load('https://www.clarity.ms/tag/'+CL,'outwve-clarity-tag');
+  scan();interval=window.setInterval(scan,900);
+ }
+ function erase(){for(const raw of document.cookie.split(';')){const n=raw.split('=')[0].trim();if(!/^(_ga(?:_|$)|_gid$|_gat(?:_|$)|_clck$|_clsk$)/.test(n))continue;for(const path of ['/',location.pathname,location.pathname.replace(/[^/]*$/,'')]){for(const domain of ['', '; domain='+location.hostname]){document.cookie=n+'=; Max-Age=0; path='+path+domain+'; SameSite=Lax; Secure';}}}}
+ function choose(next){const was=started;choice=next;try{localStorage.setItem(KEY,JSON.stringify({choice,at:Date.now()}));}catch(_){}banner.hidden=true;update();if(policy.open)policy.close();if(next==='granted'){start();return;}window['ga-disable-'+GA]=true;clearInterval(interval);if(was){window.gtag?.('consent','update',denied);window.clarity?.('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});erase();location.reload();}else erase();}
+ function update(){state.textContent=choice==='granted'?'Preferencia: estadísticas aceptadas.':choice==='denied'?'Preferencia: solo necesarias.':'Preferencia: pendiente de decisión.';}
+ function openPolicy(){update();if(!policy.open)policy.showModal();}
+ document.querySelectorAll('[data-privacy-choice]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.privacyChoice)));
+ document.querySelectorAll('[data-privacy-policy]').forEach(b=>b.addEventListener('click',openPolicy));document.getElementById('privacyClose').addEventListener('click',()=>policy.close());
+ document.getElementById('privacyContact').addEventListener('click',()=>policy.close());
+ document.getElementById('privacyPreferences').addEventListener('click',()=>{update();banner.hidden=false;banner.querySelector('button').focus();});
+ const projects=[...document.querySelectorAll('#work .project-card')];
+ const ids=['postobon_netflix','redbull_licoexpress','pintuco','dj_set','humildes_pero_capos','cheo_gallego','webinar_hydrop','vsl_hydrop','aurora_ia'];
+ const services=['video_production','color_grading','creative_direction','music_video','ai_content','post_production'];
+ document.addEventListener('click',e=>{const el=e.target.closest('a,button');if(!el)return;const project=el.closest('#work .project-card');if(project&&el.matches('.film-cta,.project-link')){const i=projects.indexOf(project);if(i>=0)track('project_open',{project_id:ids[i],project_category:project.dataset.category});return;}
+ const href=el.getAttribute('href')||'';if(/(?:wa\.me|whatsapp\.com)/.test(href))track('contact_click',{contact_channel:'whatsapp'});else if(/instagram\.com\/outwve/i.test(href))track('contact_click',{contact_channel:'instagram'});else if(el.matches('[data-open-email]'))track('contact_click',{contact_channel:'email'});else if(el.id==='contactMenuBtn')track('contact_menu_open');else if(el.matches('.filter-btn'))track('project_filter',{filter_name:el.dataset.filter});else if(['servicePrev','serviceNext','serviceAll'].includes(el.id))track('service_control',{control_name:el.id});else if(el.id==='soundBtn')track('showreel_sound_click');else if(el.id==='reelPlay')track('showreel_play_click');else if(el.id==='reelRetry')track('showreel_retry');});
+ const video=document.getElementById('showreelVideo');video?.addEventListener('playing',()=>{if(choice==='granted'&&!seen.has('playing')){seen.add('playing');track('showreel_playing');}});
+ function visible(el){if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&Math.min(r.bottom,innerHeight)-Math.max(r.top,0)>Math.min(r.height,innerHeight)*.38&&getComputedStyle(el).visibility!=='hidden'&&Number(getComputedStyle(el).opacity)>.55;}
+ function once(key,event,params){if(seen.has(key))return;seen.add(key);track(event,params);}
+ function scan(){if(choice!=='granted'||document.hidden)return;for(const [id,name] of [['portraitScene','hero'],['reelLayer','showreel'],['brandLayer','brands'],['cameraLayer','camera'],['portalLayer','viewfinder'],['about','about'],['services','services'],['work','work'],['contact','contact']]){if(visible(document.getElementById(id)))once('section_'+name,'section_view',{section_name:name});}
+ projects.forEach((el,i)=>{if(visible(el))once('project_'+i,'project_view',{project_id:ids[i]});});document.querySelectorAll('#services .service-card').forEach((el,i)=>{if(visible(el)&&Math.abs(el.getBoundingClientRect().left+el.getBoundingClientRect().width/2-innerWidth/2)<innerWidth*.48)once('service_'+i,'service_view',{service_id:services[i]});});}
+ update();banner.hidden=choice!==null;if(choice==='granted')start();else if(choice==='denied')erase();
+})();
+</script>
+
 </body>
 </html>
