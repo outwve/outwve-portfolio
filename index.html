@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OUTWVE — Audiovisual</title>
-<meta name="outwve-version" content="9.0">
-  <meta name="outwve-version" content="7.1">
-<meta name="outwve-version" content="7.0">
+<meta name="outwve-version" content="10.0">
   <meta name="description" content="OUTWVE — Audiovisual production. Direction, editing and cinematography. / Producción audiovisual. Dirección, edición y cinematografía.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -686,7 +684,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}body{overflow-x:clip}#hero.w
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 <style>
-/* V9 — one continuous visual stage, rounded original logos, real PBR asset. */
+/* V10 — one continuous visual stage, rounded original logos, real PBR asset. */
 #cinema{height:850svh}.cinema-stage{height:100svh;min-height:0;background:var(--paper)}
 .cinema-stage .portrait-scene{background:transparent}.cinema-stage .champagne-ambient{background:radial-gradient(ellipse 100% 32% at 50% 110%,#c5ab88b5,#c5ab8830 52%,transparent 100%)}
 .wave-layer .wave-fallback{top:0;height:170%;border-radius:48% 42% 0 0/16% 12% 0 0;filter:blur(15px);background:radial-gradient(ellipse at 28% 1%,#f6efe5 0%,#c5ab88 27%,transparent 58%),radial-gradient(ellipse at 83% 6%,#eee1d0,#d4bea2 30%,transparent 67%),linear-gradient(180deg,#d6c1a5,#f7f7f5 90%)}
@@ -707,6 +705,29 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}body{overflow-x:clip}#hero.w
 @media(prefers-reduced-motion:reduce){#cinema{height:auto!important}.services-rotator{display:grid!important;overflow:visible!important}.services-rotate-section .service-card{transform:none!important;opacity:1!important;position:relative!important;left:auto!important;top:auto!important}.services-controls,.services-progress{display:none!important}.portal-layer{display:none!important}}
 </style>
 <noscript><style>#cinema{height:auto!important}.cinema-stage{position:relative;height:auto;overflow:visible}.cinema-stage .portrait-scene{position:relative;height:100vh}.cinema-stage .reel-layer,.cinema-stage .brand-layer{position:relative;min-height:70vh;visibility:visible!important;opacity:1!important}.cinema-stage .brand-layer .brand-scene{position:relative;min-height:70vh}.wave-layer,.vortex-layer,.camera-layer,.portal-layer,.lens-ring{display:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<style id="outwve-v10">
+/* V10: editorial continuity, optical centering and camera narrative */
+.brand-layer .brand-grid{width:min(82vw,840px);gap:clamp(14px,3vw,34px);align-items:center;justify-items:center}
+.brand-layer .brand-item{position:relative;display:block;width:100%;max-width:250px;height:auto;aspect-ratio:1.6;min-height:0;min-width:0;overflow:hidden;border-radius:clamp(23px,3.4vw,42px);background:#fff;isolation:isolate;box-shadow:0 8px 30px #30261608}
+.brand-layer .brand-item img,.brand-layer .brand-item:nth-child(n) img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:50% 50%;padding:9%;border-radius:0;filter:none;display:block!important;min-width:0;min-height:0}
+.brand-layer .brand-item.logo-normalized img{padding:0}
+.brand-layer .brand-item span{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:clamp(14px,2vw,22px)}
+.brand-layer .brand-item.logo-error img{display:none!important}.brand-layer .brand-item.logo-error span{display:flex!important}
+.reel-layer{background:transparent}.wave-layer:after{opacity:0}.wave-layer .wave-fallback{height:190%;top:0;width:116%;left:-8%;filter:blur(18px);border-radius:46% 42% 0 0/12% 10% 0 0}
+.camera-layer{background:radial-gradient(ellipse 80% 52% at 54% 92%,#c5ab8845 0%,#e9dfd22b 48%,transparent 90%),var(--paper)}
+.camera-layer:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 34% 9% at 50% 79%,#77634c20,transparent 85%);opacity:var(--camera-shadow,0)}
+.camera-story{position:absolute;inset:0;z-index:2;pointer-events:none;text-align:center;color:#171717}.camera-line{position:absolute;top:clamp(88px,13svh,155px);left:6%;right:6%;opacity:0;will-change:opacity,transform}.camera-line h2{font-size:clamp(25px,3.7vw,61px);letter-spacing:-.06em;font-weight:500;line-height:1.06;margin:0}.camera-line p{font-size:clamp(11px,1vw,15px);color:#756552;margin:9px 0 0;letter-spacing:.01em}
+.camera-layer .camera-fallback{z-index:3;align-items:end;padding-bottom:10vh}.portal-photo{box-shadow:none}.portal-scene:after{background:radial-gradient(ellipse at 78% 105%,#c5ab882c,transparent 58%)}
+#about{padding-block:clamp(44px,8vh,90px) clamp(65px,10vh,130px)}#about .about-text h2{font-size:clamp(30px,4.2vw,58px);margin-bottom:26px}#about .bio-lead p{font-size:clamp(19px,2.5vw,34px);letter-spacing:-.035em;line-height:1.35;color:#282623;margin:0 0 12px}#about .bio-lead p[lang=en]{font-size:clamp(14px,1.4vw,19px);letter-spacing:0;color:#716a60}.bio-details{margin-top:26px}.bio-details summary{cursor:pointer;font-size:14px;color:#544638;padding:10px 0}.bio-details summary span{font-size:12px;color:#776c60;margin-left:8px}.bio-details[open] summary{margin-bottom:20px}
+.project-thumb-graphic .project-real-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.project-thumb-graphic.has-real-still .project-real-still{opacity:1}.project-thumb-graphic.has-real-still .card-center,.project-thumb-graphic.has-real-still .card-noise{opacity:0}.project-thumb-graphic.has-real-still .project-number{color:white;text-shadow:0 1px 5px #000}.project-thumb-graphic.has-real-still .project-category-tag{background:#0006}
+.service-art{height:56px;border-radius:17px;overflow:hidden;position:relative;display:flex;align-items:center;padding:0 14px;margin:0 0 17px;background:radial-gradient(ellipse at 75% 130%,#b99b76aa,transparent 80%),#e3d9cc;color:#584b3a}.service-art span{font-size:clamp(13px,1.6vw,20px);letter-spacing:.11em;font-weight:500}.service-art[data-art="2"]{background:linear-gradient(115deg,#ded7d0,#c5ab88,#9f8b7e)}.service-art[data-art="3"],.service-art[data-art="5"]{background:radial-gradient(ellipse at 10% 110%,#c5ab88,transparent 80%),#e8e1d9}.service-art[data-art="4"],.service-art[data-art="6"]{background:radial-gradient(ellipse at 95% 25%,#c5ab88,transparent 85%),#e8e1d9}
+#services .service-card{padding:22px 25px}.service-num{margin-bottom:10px}.service-title{margin-bottom:10px}.service-desc{line-height:1.5}.service-desc .es{margin-top:7px}
+#contact{background:linear-gradient(180deg,#f7f7f5 0%,#e8dfd1 10%,#c5ab88 23%,#77644c 39%,#171512 64%,#080808 90%);padding-top:clamp(210px,34vh,390px)}
+@media(max-width:900px),(max-height:619px){.brand-layer .brand-grid{width:min(86vw,620px);gap:14px}.brand-layer .brand-item{height:auto;aspect-ratio:1.55;max-width:210px}.camera-line{top:max(82px,15svh)}.camera-line h2{font-size:clamp(25px,6vw,42px)}.service-art{height:48px}.services-enhanced:not(.all-services) .service-card{padding:20px 23px}}
+@media(max-height:480px) and (orientation:landscape){.camera-line{top:65px}.camera-line h2{font-size:24px}.camera-line p{font-size:10px;margin-top:4px}.brand-layer .brand-grid{gap:10px;width:min(70vw,520px)}.brand-layer .brand-item{max-width:120px;aspect-ratio:1.8}}
+@media(min-width:901px) and (max-height:760px){.services-enhanced:not(.all-services) .service-art{display:none}}
+@media(prefers-reduced-motion:reduce){.camera-story{display:none}.reel-layer{background:var(--paper)}.project-real-still{transition:none}}
+</style>
 </head>
 <body>
 
@@ -761,16 +782,16 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}body{overflow-x:clip}#hero.w
   <div class="brand-layer" id="brandLayer"><div class="brand-scene">
 <h2 class="brand-heading" id="brandsHeading">Marcas y colaboraciones<span lang="en">Brands &amp; collaborations</span></h2>
 <div class="brand-grid">
-<div class="brand-item"><img alt="Postobón" loading="eager" decoding="async" src="assets/postobon.jpg"/><span>Postobón</span></div>
-<div class="brand-item"><img alt="Netflix" loading="eager" decoding="async" src="assets/netflix.jpg"/><span>Netflix</span></div>
-<div class="brand-item"><img alt="Red Bull" loading="eager" decoding="async" src="assets/redbull.jpg"/><span>Red Bull</span></div>
-<div class="brand-item"><img alt="Licoexpress" loading="eager" decoding="async" src="assets/licoexpress.jpg"/><span>Licoexpress</span></div>
-<div class="brand-item"><img alt="Pintuco" loading="eager" decoding="async" src="assets/pintuco.png"/><span>Pintuco</span></div>
+<div class="brand-item" data-brand="postobon"><img src="assets/postobon.jpg" alt="Postobón" decoding="async" loading="eager"><span>Postobón</span></div>
+<div class="brand-item" data-brand="netflix"><img src="assets/netflix.jpg" alt="Netflix" decoding="async" loading="eager"><span>Netflix</span></div>
+<div class="brand-item" data-brand="redbull"><img src="assets/redbull.jpg" alt="Red Bull" decoding="async" loading="eager"><span>Red Bull</span></div>
+<div class="brand-item" data-brand="licoexpress"><img src="assets/licoexpress.jpg" alt="Licoexpress" decoding="async" loading="eager"><span>Licoexpress</span></div>
+<div class="brand-item" data-brand="pintuco"><img src="assets/pintuco.png" alt="Pintuco" decoding="async" loading="eager"><span>Pintuco</span></div>
 
 </div>
 </div></div>
   <div class="vortex-layer" id="vortexLayer"><div class="vortex-base"></div><canvas id="vortexGL" class="scene-gl" aria-hidden="true"></canvas><canvas id="vortex2D" aria-hidden="true"></canvas></div>
-  <div class="camera-layer" id="cameraLayer"><canvas id="cameraGL" class="scene-gl" aria-hidden="true"></canvas><div class="camera-fallback" role="status"><span id="cameraStatus">Cargando escena óptica…</span></div></div>
+  <div class="camera-layer" id="cameraLayer"><div class="camera-story" id="cameraStory" aria-hidden="true"><div class="camera-line" id="cameraLineOne"><h2>Más allá del encuadre.</h2><p>Beyond the frame.</p></div><div class="camera-line" id="cameraLineTwo"><h2>A través de mi mirada.</h2><p>Through my eyes.</p></div></div><canvas id="cameraGL" class="scene-gl" aria-hidden="true"></canvas><div class="camera-fallback" role="status"><span id="cameraStatus">Cargando escena óptica…</span></div></div>
   <div class="lens-ring" id="lensRing" aria-hidden="true"></div>
   <div class="portal-layer" id="portalLayer" aria-hidden="true"><div class="portal-scene"><div class="portal-copy"><small>ANDERSON HERNÁNDEZ</small><h2>Historias en<br>movimiento.</h2><p>Stories in motion.</p></div><figure class="portal-photo"><img src="https://raw.githubusercontent.com/outwve/outwve-assets/main/foto.jpg" alt="Anderson Hernández operando un dron" decoding="async"></figure></div></div>
   <a class="opening-scroll" href="#showreel" aria-label="Ver showreel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m6 9 6 6 6-6"/></svg></a>
@@ -783,6 +804,8 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}body{overflow-x:clip}#hero.w
         <span class="en">Audiovisual Producer &amp;<br><em>Video Editor.</em></span>
         <span class="es">Productor Audiovisual &amp;<br><em>Editor de Video.</em></span>
       </h2>
+      <div class="bio-lead"><p>Transformo ideas en historias visuales, desde la dirección y la producción hasta el montaje y el color.</p><p lang="en">I turn ideas into visual stories, from direction and production to editing and color.</p></div>
+      <details class="bio-details"><summary>Más sobre mi trayectoria <span lang="en">More about my background</span></summary>
       <p>
         <span class="en">Audiovisual Producer and Video Editor with strong expertise in visual storytelling, multimedia production, and post-production workflows. Experienced in leading projects from concept development to final delivery, using industry-standard tools such as Adobe Premiere Pro, DaVinci Resolve, and Lightroom, along with advanced color grading techniques.</span>
         <span class="es">Productor audiovisual y editor de video con profunda experiencia en narrativa visual, producción multimedia y flujos de trabajo en post-producción. Con experiencia en la dirección de proyectos desde el concepto hasta la entrega final, utilizando herramientas como Adobe Premiere Pro, DaVinci Resolve y Lightroom, junto con técnicas avanzadas de corrección de color.</span>
@@ -794,7 +817,8 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}body{overflow-x:clip}#hero.w
       <p>
         <span class="en">Graduated as an Audiovisual Communicator in 2024, combining academic training with years of real-world production experience across commercial, music, and branded content.</span>
         <span class="es">Comunicador Audiovisual graduado en 2024, combinando formación académica con años de experiencia real en producción comercial, musical y de contenido de marca.</span>
-      </p>
+      </p></details>
+
       <div class="about-stats">
         <div class="stat"><div class="stat-number">+100</div><div class="stat-label"><span class="en">Projects</span><span class="es">Proyectos</span></div></div>
         <div class="stat"><div class="stat-number">7+</div><div class="stat-label"><span class="en">Years experience</span><span class="es">Años de experiencia</span></div></div>
@@ -842,37 +866,37 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}body{overflow-x:clip}#hero.w
     <div class="services-rotator-shell">
       <div class="services-rotator" id="servicesRotator">
         <div class="service-card">
-          <div class="service-num">01</div>
+          <div class="service-num">01</div><div class="service-art" aria-hidden="true" data-art="1"><span>PRODUCCIÓN</span></div>
           
           <h3 class="service-title"><span class="en">Video Production</span><span class="es">Producción de Video</span></h3>
           <p class="service-desc"><span class="en">From commercial spots to documentaries. Full production including pre and post-production, art direction and cinematography.</span><span class="es">Desde spots comerciales hasta documentales. Producción integral con pre y post producción, dirección de arte y fotografía.</span></p>
         </div>
         <div class="service-card">
-          <div class="service-num">02</div>
+          <div class="service-num">02</div><div class="service-art" aria-hidden="true" data-art="2"><span>COLOR</span></div>
           
           <h3 class="service-title"><span class="en">Color Grading</span><span class="es">Gradación de Color</span></h3>
           <p class="service-desc"><span class="en">Color correction and cinematic grading. We define the visual identity of your project with unique and consistent palettes.</span><span class="es">Corrección de color y grading cinematográfico. Definimos la identidad visual de tu proyecto con paletas únicas y consistentes.</span></p>
         </div>
         <div class="service-card">
-          <div class="service-num">03</div>
+          <div class="service-num">03</div><div class="service-art" aria-hidden="true" data-art="3"><span>DIRECCIÓN</span></div>
           
           <h3 class="service-title"><span class="en">Creative Direction</span><span class="es">Dirección Creativa</span></h3>
           <p class="service-desc"><span class="en">Concept, storyboard and full direction. We transform abstract ideas into coherent and memorable visual narratives.</span><span class="es">Concepto, storyboard y dirección completa. Transformamos ideas abstractas en narrativas visuales coherentes y memorables.</span></p>
         </div>
         <div class="service-card">
-          <div class="service-num">04</div>
+          <div class="service-num">04</div><div class="service-art" aria-hidden="true" data-art="4"><span>MÚSICA</span></div>
           
           <h3 class="service-title"><span class="en">Music Video</span><span class="es">Video Musical</span></h3>
           <p class="service-desc"><span class="en">Music videos with strong visual identity. Work with independent artists and labels of any genre.</span><span class="es">Videos musicales con identidad visual fuerte. Trabajo con artistas independientes y sellos discográficos de cualquier género.</span></p>
         </div>
         <div class="service-card">
-          <div class="service-num">05</div>
+          <div class="service-num">05</div><div class="service-art" aria-hidden="true" data-art="5"><span>IA</span></div>
           
           <h3 class="service-title"><span class="en">AI Content &amp; Automation</span><span class="es">Generación de contenido y automatización con IA</span></h3>
           <p class="service-desc"><span class="en">Generative AI tools and workflow automation to create, optimize and scale digital content. Smart production for brands that want to move faster.</span><span class="es">Herramientas de IA generativa y automatización de flujos para crear, optimizar y escalar contenido digital. Producción inteligente para marcas que quieren moverse más rápido.</span></p>
         </div>
         <div class="service-card">
-          <div class="service-num">06</div>
+          <div class="service-num">06</div><div class="service-art" aria-hidden="true" data-art="6"><span>MONTAJE</span></div>
           
           <h3 class="service-title"><span class="en">Post-Production</span><span class="es">Post-Producción</span></h3>
           <p class="service-desc"><span class="en">Editing, motion graphics and sound design. We deliver projects ready for any platform — film, TV, digital or social media.</span><span class="es">Edición, motion graphics y sound design. Entregamos proyectos listos para cualquier plataforma — cine, TV, digital o redes.</span></p>
@@ -959,6 +983,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}body{overflow-x:clip}#hero.w
     <!-- 04 DJ SET -->
     <div class="project-card" data-category="music" onclick="window.open('https://www.youtube.com/watch?v=lhlur2kt2Z0','_blank')">
       <div class="project-thumb-graphic" style="--card-bg:#060010; --card-accent:#9B59B6;">
+        <img class="project-real-still" src="https://i.ytimg.com/vi/lhlur2kt2Z0/hqdefault.jpg" alt="" loading="lazy" decoding="async">
         <div class="card-noise"></div>
         <div class="card-line top"></div>
         <div class="card-line bottom"></div>
@@ -980,6 +1005,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}body{overflow-x:clip}#hero.w
     <!-- 05 Humildes Pero Capos -->
     <div class="project-card" data-category="music" onclick="window.open('https://www.youtube.com/watch?v=mGNNWDA-nWI','_blank')">
       <div class="project-thumb-graphic" style="--card-bg:#080800; --card-accent:#F1C40F;">
+        <img class="project-real-still" src="https://i.ytimg.com/vi/mGNNWDA-nWI/hqdefault.jpg" alt="" loading="lazy" decoding="async">
         <div class="card-noise"></div>
         <div class="card-line top"></div>
         <div class="card-line bottom"></div>
@@ -1023,6 +1049,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}body{overflow-x:clip}#hero.w
     <!-- 07 Webinar Hydrop -->
     <div class="project-card" data-category="commercial" onclick="window.open('https://youtu.be/ANsfR6goUw4','_blank')">
       <div class="project-thumb-graphic" style="--card-bg:#000d0d; --card-accent:#1ABC9C;">
+        <img class="project-real-still" src="https://i.ytimg.com/vi/ANsfR6goUw4/hqdefault.jpg" alt="" loading="lazy" decoding="async">
         <div class="card-noise"></div>
         <div class="card-line top"></div>
         <div class="card-line bottom"></div>
@@ -1044,6 +1071,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}body{overflow-x:clip}#hero.w
     <!-- 08 VSL Hydrop -->
     <div class="project-card" data-category="commercial" onclick="window.open('https://youtu.be/Yy30pXqLI6E','_blank')">
       <div class="project-thumb-graphic" style="--card-bg:#0a0800; --card-accent:#E67E22;">
+        <img class="project-real-still" src="https://i.ytimg.com/vi/Yy30pXqLI6E/hqdefault.jpg" alt="" loading="lazy" decoding="async">
         <div class="card-noise"></div>
         <div class="card-line top"></div>
         <div class="card-line bottom"></div>
@@ -1228,7 +1256,7 @@ if(window.matchMedia('(hover: none)').matches){
   });
 }
 
-/* OUTWVE V9 — native scroll, WebGL waves and independent Three.js camera. */
+/* OUTWVE V10 — native scroll, WebGL waves and independent Three.js camera. */
 (() => {
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1236,13 +1264,33 @@ const clamp=x=>Math.max(0,Math.min(1,x)), ease=(a,b,x)=>{const t=clamp((x-a)/(b-
 const mobile=matchMedia('(max-width:800px), (pointer:coarse)'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const cinema=$('#cinema'), stage=$('#cinemaStage'), portrait=$('#portraitScene'), wrapper=$('#showreelWrapper'), brandScene=$('.brand-scene'), brandItems=$$('.brand-item'), camCanvas=$('#cameraGL'), camFallback=$('.camera-fallback'), portal=$('#portalLayer'), servicesSection=$('#services'), servicesRotator=$('#servicesRotator'), servicesCards=$$('#servicesRotator .service-card'), servicesProgress=$('.services-progress span');
 /* Existing project names only. Text remains when an official logo is not yet uploaded. */
-$$('.brand-item img').forEach(img=>{const parent=img.parentElement;const ok=()=>{if(!img.naturalWidth)return;parent.classList.add('has-logo');parent.classList.remove('logo-error');};const fail=()=>{parent.classList.remove('has-logo');parent.classList.add('logo-error');};img.addEventListener('load',ok);img.addEventListener('error',fail);if(img.complete){img.naturalWidth?ok():fail()}else{setTimeout(()=>{if(!img.naturalWidth)fail()},7000)}});
+$$('.brand-item img').forEach(img=>{
+ const parent=img.parentElement; const key=parent.dataset.brand;
+ const fail=()=>{parent.classList.remove('has-logo');parent.classList.add('logo-error');};
+ const normalize=()=>{if(!img.naturalWidth)return;parent.classList.add('has-logo');parent.classList.remove('logo-error');if(parent.dataset.normalized)return;
+ try{
+ const ratio=Math.min(1,1000/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*ratio));c.height=Math.max(1,Math.round(img.naturalHeight*ratio));const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,c.width,c.height);const w=c.width,h=c.height,d=g.getImageData(0,0,w,h).data;
+ // Dominant perimeter color (quantized to tolerate JPEG compression).
+ const bins=new Map();let total=0;const add=(x,y)=>{const i=(y*w+x)*4,a=d[i+3];const k=a<32?'transparent':`${d[i]>>4},${d[i+1]>>4},${d[i+2]>>4}`;const b=bins.get(k)||[0,0,0,0,0];b[0]++;b[1]+=d[i];b[2]+=d[i+1];b[3]+=d[i+2];b[4]+=a;bins.set(k,b);total++;};
+ for(let x=0;x<w;x+=Math.max(1,Math.floor(w/120))){add(x,0);add(x,h-1)}for(let y=0;y<h;y+=Math.max(1,Math.floor(h/120))){add(0,y);add(w-1,y)}
+ const [mode,b]=[...bins.entries()].sort((a,b)=>b[1][0]-a[1][0])[0];const bg=b.slice(1).map(v=>v/b[0]);const transparent=mode==='transparent';
+ if(b[0]/total<.32&&!transparent){parent.style.background='#fff';return;} // complex photograph: keep full original
+ const rows=new Uint32Array(h),cols=new Uint32Array(w);const threshold=key==='redbull'?42:35;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;const diff=Math.hypot(d[i]-bg[0],d[i+1]-bg[1],d[i+2]-bg[2]);if(d[i+3]>45&&(transparent||diff>threshold)){rows[y]++;cols[x]++;}}
+ const bounds=(arr,min)=>{let a=0,b=arr.length-1;while(a<arr.length&&arr[a]<min)a++;while(b>=a&&arr[b]<min)b--;return [a,b]};let [x0,x1]=bounds(cols,Math.max(2,Math.floor(h*.008))),[y0,y1]=bounds(rows,Math.max(2,Math.floor(w*.008)));
+ if(x1-x0<4||y1-y0<4){fail();return;}const pad=Math.max(2,Math.ceil(Math.min(x1-x0,y1-y0)*.035));x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad);
+ const out=document.createElement('canvas');out.width=640;out.height=400;const o=out.getContext('2d');const bgCSS=transparent?'#fff':`rgb(${bg.slice(0,3).map(Math.round).join(',')})`;o.fillStyle=bgCSS;o.fillRect(0,0,640,400);parent.style.background=bgCSS;
+ const cw=x1-x0+1,ch=y1-y0+1;const limits={postobon:[.84,.78],netflix:[.76,.60],redbull:[.82,.76],licoexpress:[.76,.80],pintuco:[.82,.70]}[key]||[.8,.76];const k=Math.min(640*limits[0]/cw,400*limits[1]/ch),dw=cw*k,dh=ch*k;o.drawImage(c,x0,y0,cw,ch,(640-dw)/2,(400-dh)/2,dw,dh);
+ parent.dataset.normalized='1';parent.classList.add('logo-normalized');img.src=out.toDataURL('image/png');
+ }catch(e){console.warn('Logo crop fallback',key,e);}
+ };img.addEventListener('load',normalize);img.addEventListener('error',fail);if(img.complete){img.naturalWidth?normalize():fail();}
+});
 function program(gl,vs,fs){function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}const v=shader(gl.VERTEX_SHADER,vs),f=shader(gl.FRAGMENT_SHADER,fs),p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);gl.deleteShader(v);gl.deleteShader(f);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p}
 function initGL(canvas){const gl=canvas.getContext('webgl',{alpha:true,antialias:!mobile.matches,premultipliedAlpha:false,powerPreference:'default'});if(!gl)throw Error('WebGL unavailable');canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();canvas.parentElement.classList.remove('gl-ready');canvas.dataset.lost='1'});return gl}
 function fit(gl,canvas){const dpr=Math.min(devicePixelRatio||1,mobile.matches?1.15:1.7),w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}gl.viewport(0,0,w,h);return w/h}
 function grid(n,m){const v=[],ix=[];for(let j=0;j<=m;j++)for(let i=0;i<=n;i++)v.push(i/n,j/m);for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i;ix.push(a,a+1,a+n+1,a+1,a+n+2,a+n+1)}return [new Float32Array(v),new Uint16Array(ix)]}
 const waveVS=`attribute vec2 aUV;uniform float uP,uT,uLayer,uAspect,uMode;varying vec2 vUV;varying vec3 vN;varying float vHeight;const float PI=3.14159265;
-vec3 surface(vec2 uv){float x=uv.x,y=uv.y;float t=uT*.52;float k=uLayer; if(uMode<.5){float px=(x*2.-1.)*1.95;float crest=-1.28+uP*2.95+k*.105;float amp=.11+.12*sin(uP*PI);float ripple=sin(px*2.9+t+k*.55)*amp+sin(px*5.1-t*.65+k*.8)*.048;float py=crest+ripple-y*5.2;float z=.24*sin(y*8.5+px*2.5+t+k*.7)*exp(-y*2.)+.16*sin(px*3.2-y*4.+t)*exp(-y*3.)+k*.045;return vec3(px*uAspect,py,z);}float angle=x*PI*3.5+uT*.6+uP*4.5+k*PI*.48;float r=.08+x*2.0;float width=(.12+.52*x)*(y-.5);float rr=(r+width)*(.48+uP*1.28);float z=.20*sin(y*PI)+.14*sin(angle*.8+k)*sin(y*PI)+k*.055;return vec3(cos(angle)*rr,sin(angle)*rr,z);}
+vec3 surface(vec2 uv){float x=uv.x,y=uv.y;float t=uT*.52;float k=uLayer; if(uMode<.5){float px=(x*2.-1.)*1.95;float crest=-1.28+uP*3.05+k*.105;float amp=.11+.12*sin(uP*PI);float ripple=sin(px*2.9+t+k*.55)*amp+sin(px*5.1-t*.65+k*.8)*.048;float py=crest+ripple-y*5.2;float z=.24*sin(y*8.5+px*2.5+t+k*.7)*exp(-y*2.)+.16*sin(px*3.2-y*4.+t)*exp(-y*3.)+k*.045;return vec3(px*uAspect,py,z);}float angle=x*PI*3.5+uT*.6+uP*4.5+k*PI*.48;float r=.08+x*2.0;float width=(.12+.52*x)*(y-.5);float rr=(r+width)*(.48+uP*1.28);float z=.20*sin(y*PI)+.14*sin(angle*.8+k)*sin(y*PI)+k*.055;return vec3(cos(angle)*rr,sin(angle)*rr,z);}
 void main(){vUV=aUV;vec3 p=surface(aUV);vec3 dx=surface(aUV+vec2(.001,0.))-p;vec3 dy=surface(aUV+vec2(0.,.001))-p;vN=normalize(cross(dx,dy));vHeight=p.z;float pers=1./(1.-p.z*.15);gl_Position=vec4(p.x/uAspect*pers,p.y*pers,-p.z*.24,1.);}`;
 const waveFS=`precision mediump float;uniform float uP,uLayer,uMode,uAlpha,uT;varying vec2 vUV;varying vec3 vN;varying float vHeight;void main(){vec3 n=normalize(vN);float lit=abs(dot(n,normalize(vec3(-.35,.7,1.))));float fold=.5+.5*sin(vHeight*18.+vUV.y*15.);vec3 pale=vec3(.958,.933,.895);vec3 champ=vec3(.773,.671,.533);vec3 warm=vec3(.57,.47,.36);float shading=clamp(.19+.63*lit+.19*fold,0.,1.);vec3 col=mix(warm,pale,shading);col=mix(col,champ,.30);float alpha;if(uMode<.5){float crest=smoothstep(0.,.16,vUV.y);col=mix(col,pale,exp(-vUV.y*9.)*.47);col=mix(col,vec3(.68,.56,.43),smoothstep(.20,.66,vUV.y));alpha=crest*(.46+uLayer*.13)*uAlpha;alpha=mix(alpha,crest*uAlpha,smoothstep(.33,.82,vUV.y));}else{float fold=pow(max(0.,sin(vUV.y*3.14159)),.6);float gloss=pow(max(0.,dot(n,normalize(vec3(-.3,.7,1.)))),3.);col=mix(warm,pale,clamp(.35+fold*.35+gloss*.35,0.,1.));alpha=smoothstep(0.,.06,vUV.y)*(1.-smoothstep(.94,1.,vUV.y))*smoothstep(0.,.08,vUV.x)*(1.-smoothstep(.93,1.,vUV.x))*(.65+.3*fold)*uAlpha;}gl_FragColor=vec4(col,clamp(alpha,0.,1.));}`;
 function makeWave(canvas,mode){const gl=initGL(canvas),p=program(gl,waveVS,waveFS);const [verts,inds]=grid(mobile.matches?72:120,mobile.matches?34:56),vb=gl.createBuffer(),ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,inds,gl.STATIC_DRAW);const loc=gl.getAttribLocation(p,'aUV'),u={};['uP','uT','uLayer','uAspect','uMode','uAlpha'].forEach(n=>u[n]=gl.getUniformLocation(p,n));canvas.parentElement.classList.add('gl-ready');return (progress,t,alpha)=>{if(canvas.dataset.lost)return;const aspect=fit(gl,canvas);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(p);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.uniform1f(u.uAspect,aspect);gl.uniform1f(u.uMode,mode);gl.uniform1f(u.uP,progress);gl.uniform1f(u.uT,t);gl.uniform1f(u.uAlpha,alpha);for(let i=0;i<(mobile.matches?3:4);i++){gl.uniform1f(u.uLayer,i);gl.drawElements(gl.TRIANGLES,inds.length,gl.UNSIGNED_SHORT,0)}}}
@@ -1280,15 +1328,15 @@ if(!reduced.matches)document.documentElement.classList.add("cinema-active");redu
 window.addEventListener("outwve-camera-module",()=>{if(cameraStarted)window.outwveLoadCamera?.()});
 if(!reduced.matches){$$('#navbar a[href="#about"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const end=window.scrollY+cinema.getBoundingClientRect().top+cinema.offsetHeight-stage.offsetHeight;history.pushState(null,'','#about');window.scrollTo({top:end,behavior:'smooth'});}));}
 
-function frame(now){requestAnimationFrame(frame);if(document.hidden||reduced.matches)return;const dt=Math.min(80,now-last);last=now;const raw=progress();p=lerp(p,raw,1-Math.exp(-dt/(mobile.matches?95:130)));if(Math.abs(p-raw)<.0003)p=raw;if(raw>=.995)p=1;if(raw<=.001)p=0;if(mobile.matches&&now-lastPaint<14)return;lastPaint=now;const t=now*.001;const on=visible(cinema);if(raw>.26&&raw<1)startCamera();if(!on){playback(false);navTheme($('#contact').getBoundingClientRect().top<40&&$('#contact').getBoundingClientRect().bottom>40);return}
+function frame(now){requestAnimationFrame(frame);if(document.hidden||reduced.matches)return;const dt=Math.min(80,now-last);last=now;const raw=progress();p=lerp(p,raw,1-Math.exp(-dt/(mobile.matches?95:130)));if(Math.abs(p-raw)<.0003)p=raw;if(raw===1&&p>.9995)p=1;if(raw===0&&p<.0005)p=0;if(mobile.matches&&now-lastPaint<14)return;lastPaint=now;const t=now*.001;const on=visible(cinema);if(raw>.26&&raw<1)startCamera();if(!on){playback(false);navTheme($('#contact').getBoundingClientRect().top<40&&$('#contact').getBoundingClientRect().bottom>40);return}
 // 0–.20: portrait and volumetric wave; .14–.26: overlap with the rounded showreel.
-const rise=ease(.012,.235,p),heroAlpha=1-ease(.17,.28,p),waveAlpha=ease(.008,.055,p)*(1-ease(.245,.35,p));portrait.style.opacity=heroAlpha;portrait.style.transform=`translateY(${-18*rise}px) scale(${1+.018*rise})`;$('.opening-scroll').style.opacity=1-ease(.02,.09,p);$('.opening-scroll').style.pointerEvents=p<.04?'auto':'none';layer(waveLayer,waveAlpha);if(waveAlpha>.001){$('.wave-fallback').style.transform=`translateY(${lerp(84,-48,rise)}%)`;if(drawWave&&!$('#waveGL').dataset.lost)drawWave(rise,t,1)}
-const reelAlpha=ease(.15,.255,p)*(1-ease(.51,.59,p));layer(reelLayer,reelAlpha);const exp=ease(.255,.38,p),w=stage.clientWidth,h=stage.clientHeight,startW=Math.min(w*(w<801?.92:.75),1180,h*.84*16/9),startH=startW*9/16;wrapper.style.width=lerp(startW,w,exp)+'px';wrapper.style.height=lerp(startH,h,exp)+'px';wrapper.style.borderRadius=lerp(w<801?24:36,0,exp)+'px';const reelInteractive=p>.195&&p<.49&&reelAlpha>.35;wrapper.style.pointerEvents=reelInteractive?'auto':'none';wrapper.inert=!reelInteractive;playback(p>.205&&p<.56&&reelAlpha>.45&&on);
+const rise=ease(.012,.245,p),heroAlpha=1-ease(.205,.29,p),waveAlpha=ease(.008,.055,p)*(1-ease(.255,.385,p));portrait.style.opacity=heroAlpha;portrait.style.transform=`translateY(${-18*rise}px) scale(${1+.018*rise})`;$('.opening-scroll').style.opacity=1-ease(.02,.09,p);$('.opening-scroll').style.pointerEvents=p<.04?'auto':'none';layer(waveLayer,waveAlpha);if(waveAlpha>.001){$('.wave-fallback').style.transform=`translateY(${lerp(70,-36,rise)}%)`;if(drawWave&&!$('#waveGL').dataset.lost)drawWave(rise,t,1)}
+const reelAlpha=ease(.145,.255,p)*(1-ease(.535,.615,p));layer(reelLayer,reelAlpha);const exp=ease(.235,.365,p),w=stage.clientWidth,h=stage.clientHeight,startW=Math.min(w*(w<801?.92:.75),1180,h*.84*16/9),startH=startW*9/16;wrapper.style.width=lerp(startW,w,exp)+'px';wrapper.style.height=lerp(startH,h,exp)+'px';wrapper.style.borderRadius=lerp(w<801?24:36,0,exp)+'px';const reelInteractive=p>.195&&p<.49&&reelAlpha>.35;wrapper.style.pointerEvents=reelInteractive?'auto':'none';wrapper.inert=!reelInteractive;playback(p>.205&&p<.56&&reelAlpha>.45&&on);
 // 3D whirlpool flows over the live video; the white brand layer appears behind it.
-const vP=ease(.40,.55,p),vA=ease(.395,.46,p)*(1-ease(.54,.60,p));layer(vortexLayer,vA);$('.vortex-base').style.opacity=String(ease(.46,.53,p));if(vA>.001){if(drawVortex&&!$('#vortexGL').dataset.lost)drawVortex(vP,t,1);else fallbackVortex(vP,t)}
-const brandA=ease(.49,.57,p)*(1-ease(.735,.79,p));layer(brandLayer,brandA);const arrange=ease(.51,.575,p),gather=ease(.665,.755,p),vanish=ease(.738,.79,p);$('.brand-heading').style.opacity=String(1-ease(.655,.71,p));brandItems.forEach((el,i)=>{const x=el.offsetLeft+el.offsetWidth/2+el.offsetParent.getBoundingClientRect().left-stage.getBoundingClientRect().left;const y=el.offsetTop+el.offsetHeight/2+el.offsetParent.getBoundingClientRect().top-stage.getBoundingClientRect().top;const a=-Math.PI/2+i*Math.PI*2/brandItems.length+gather*.65,r=Math.min(w,h)*.125*(1-.36*gather);const dx=w/2+Math.cos(a)*r-x,dy=h/2+Math.sin(a)*r-y;el.style.transform=`translate3d(${dx*gather+(i%2?1:-1)*(1-arrange)*18}px,${dy*gather+(1-arrange)*24}px,0) scale(${lerp(1,.45,gather)})`;el.style.opacity=String((.2+.8*arrange)*(1-vanish))});
+const vP=ease(.405,.565,p),vA=ease(.40,.475,p)*(1-ease(.565,.625,p));layer(vortexLayer,vA);$('.vortex-base').style.opacity=String(ease(.46,.53,p));if(vA>.001){if(drawVortex&&!$('#vortexGL').dataset.lost)drawVortex(vP,t,1);else fallbackVortex(vP,t)}
+const brandA=ease(.49,.575,p)*(1-ease(.755,.80,p));layer(brandLayer,brandA);const arrange=ease(.51,.575,p),gather=ease(.665,.755,p),vanish=ease(.738,.79,p);$('.brand-heading').style.opacity=String(1-ease(.655,.71,p));brandItems.forEach((el,i)=>{const x=el.offsetLeft+el.offsetWidth/2+el.offsetParent.getBoundingClientRect().left-stage.getBoundingClientRect().left;const y=el.offsetTop+el.offsetHeight/2+el.offsetParent.getBoundingClientRect().top-stage.getBoundingClientRect().top;const a=-Math.PI/2+i*Math.PI*2/brandItems.length+gather*.65,r=Math.min(w,h)*.125*(1-.36*gather);const dx=w/2+Math.cos(a)*r-x,dy=h/2+Math.sin(a)*r-y;el.style.transform=`translate3d(${dx*gather+(i%2?1:-1)*(1-arrange)*18}px,${dy*gather+(1-arrange)*24}px,0) scale(${lerp(1,.45,gather)})`;el.style.opacity=String((.2+.8*arrange)*(1-vanish))});
 // The uploaded model replaces the previous procedural object completely.
-const cp=clamp((p-.735)/.255),cA=ease(.745,.79,p)*(1-ease(.986,1,p));layer(cameraLayer,cA);let optical=null;
+const cp=clamp((p-.735)/.255),cA=ease(.745,.79,p)*(1-ease(.986,1,p));layer(cameraLayer,cA);const lineOne=$('#cameraLineOne'),lineTwo=$('#cameraLineTwo');const a1=ease(.03,.16,cp)*(1-ease(.29,.43,cp)),a2=ease(.34,.47,cp)*(1-ease(.59,.70,cp));lineOne.style.opacity=a1;lineTwo.style.opacity=a2;lineOne.style.transform=`translateY(${(1-a1)*9}px)`;lineTwo.style.transform=`translateY(${(1-a2)*9}px)`;cameraLayer.style.setProperty('--camera-shadow',String(ease(.05,.2,cp)*(1-ease(.48,.70,cp))));let optical=null;
 if(cA>.001&&window.outwveDrawCamera&&!camCanvas.dataset.lost){try{optical=window.outwveDrawCamera(cp,w,h)}catch(e){console.warn('Camera render',e);window.outwveDrawCamera=null;window.outwveCameraStatus(false,'Escena 3D no disponible');}}
 const reveal=ease(.69,.985,cp),portalVisible=cp>=.69;
 if(portalVisible){const full=cp>=.975;let b=optical;const blend=ease(.82,.975,cp);if(!b){const radius=Math.max(1,Math.hypot(w,h)*reveal);b={x:w/2,y:h/2,rx:radius,ry:radius};}
@@ -1372,16 +1420,16 @@ window.outwveLoadCamera=async function(){
   window.outwveDrawCamera=(p,w,h)=>{
    const dpr=Math.min(window.devicePixelRatio||1,matchMedia('(max-width:800px), (pointer:coarse)').matches?1.15:1.75);
    if(w!==lw||h!==lh||dpr!==ld){renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();lw=w;lh=h;ld=dpr;}
-   const halfV=camera.fov*Math.PI/360,halfH=Math.atan(Math.tan(halfV)*camera.aspect);const distance=size.length()*.49/Math.sin(Math.min(halfV,halfH));
+   const halfV=camera.fov*Math.PI/360,halfH=Math.atan(Math.tan(halfV)*camera.aspect);const distance=size.length()*.54/Math.sin(Math.min(halfV,halfH));
    const turn=sm(.06,.61,p),align=sm(.53,.70,p),zoom=sm(.69,.975,p);const angle=Math.PI*(1-turn);const orbit=center.clone().add(new THREE.Vector3(Math.cos(angle)*distance,Math.sin(Math.PI*turn)*distance*.17,Math.sin(angle)*distance));
-   const firstAim=lensCenter.clone().lerp(center,sm(0,.19,p));const aligned=eye.clone().addScaledVector(axis,distance);const startPosition=orbit.lerp(aligned,align);const endPosition=optic.clone().addScaledVector(axis,.0035);
+   const firstAim=lensCenter.clone().lerp(center,sm(0,.19,p));firstAim.y+=size.y*.14*(1-sm(.43,.65,p));const aligned=eye.clone().addScaledVector(axis,distance);const startPosition=orbit.lerp(aligned,align);const endPosition=optic.clone().addScaledVector(axis,.0035);
    camera.position.copy(startPosition.lerp(endPosition,zoom));camera.lookAt(firstAim.lerp(optic,align));camera.updateMatrixWorld(true);
    renderer.render(scene,camera);
    if(p<.66)return null;const c=proj(optic,w,h),r=proj(optic.clone().addScaledVector(right,gsize.z*.46),w,h),u=proj(optic.clone().addScaledVector(up,gsize.y*.46),w,h);return {x:c.x,y:c.y,rx:Math.max(1,Math.abs(r.x-c.x)),ry:Math.max(1,Math.abs(u.y-c.y))};
   };
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();canvas.dataset.lost='1';window.outwveDrawCamera=null;window.outwveCameraStatus?.(false,'Escena 3D no disponible');});
   window.outwveCameraStatus?.(true,'');
- }catch(e){console.warn('OUTWVE V9 camera:',e);if(renderer)renderer.dispose();window.outwveCameraStatus?.(false,'Escena 3D no disponible');}
+ }catch(e){console.warn('OUTWVE V10 camera:',e);if(renderer)renderer.dispose();window.outwveCameraStatus?.(false,'Escena 3D no disponible');}
 };
 window.dispatchEvent(new Event('outwve-camera-module'));
 </script>
@@ -1398,5 +1446,6 @@ function mode(){section.classList.toggle('services-enhanced',!reduced.matches);r
 prev.addEventListener('click',()=>go(selected-1));next.addEventListener('click',()=>go(selected+1));all.addEventListener('click',()=>{showAll=!showAll;section.classList.toggle('all-services',showAll);all.textContent=showAll?'Ver carrusel':'Ver todos';all.setAttribute('aria-expanded',String(showAll));prev.hidden=next.hidden=pos.hidden=showAll;reset();if(showAll||desktop.matches)section.scrollIntoView({behavior:'instant',block:'start'});schedule();});
 window.addEventListener('scroll',schedule,{passive:true});track.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',mode,{passive:true});reduced.addEventListener?.('change',mode);mode();})();
 </script>
+<script>(()=>{document.querySelectorAll('.project-real-still').forEach(img=>{const ready=()=>{if(img.naturalWidth>=320&&img.naturalHeight>=180)img.parentElement.classList.add('has-real-still');};img.addEventListener('load',ready);if(img.complete)ready();});})();</script>
 </body>
 </html>
